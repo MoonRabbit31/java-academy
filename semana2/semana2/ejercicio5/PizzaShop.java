@@ -5,7 +5,7 @@ import java.util.*;
 enum Size {
     SMALL(8.99), MEDIUM(12.99), LARGE(16.99);
     private final double basePrice;
-    // COMPLETADO: Asignar el parámetro al atributo
+    // TODO: Asignar el parámetro al atributo
     Size(double basePrice) { this.basePrice = basePrice; }
     public double getBasePrice() { return basePrice; }
 }
@@ -13,7 +13,7 @@ enum Size {
 enum Crust {
     THIN(0), CLASSIC(1.50), STUFFED(3.00);
     private final double extraCost;
-    // COMPLETADO: Asignar el parámetro al atributo
+    // TODO: Asignar el parámetro al atributo
     Crust(double extraCost) { this.extraCost = extraCost; }
     public double getExtraCost() { return extraCost; }
 }
@@ -42,7 +42,7 @@ class Pizza implements PizzaOrder {
 
     @Override
     public double getPrice() {
-        // COMPLETADO: size.basePrice + crust.extraCost + toppings * 1.50
+        // TODO: size.basePrice + crust.extraCost + toppings * 1.50
         return size.getBasePrice() + crust.getExtraCost() + (toppings.size() * 1.50);
     }
 
@@ -53,13 +53,13 @@ class Pizza implements PizzaOrder {
         private final List<String> toppings = new ArrayList<>();
 
         public Builder(Size size, Crust crust) {
-            // COMPLETADO: Inicializar los atributos finales del Builder
+            // TODO: Inicializar los atributos finales del Builder
             this.size = size; 
             this.crust = crust;
         }
 
         public Builder addTopping(String topping) {
-            // TODO: validar maximo 5 toppings (Ya estaba implementado correctamente)
+            // TODO: validar maximo 5 toppings
             if (toppings.size() >= 5)
                 throw new IllegalStateException("Maximo 5 toppings");
             toppings.add(topping);
@@ -67,7 +67,7 @@ class Pizza implements PizzaOrder {
         }
 
         public Pizza build() {
-            // COMPLETADO: validar minimo 1 topping (lista vacía)
+            // TODO: validar minimo 1 topping
             if (toppings.isEmpty())
                 throw new IllegalStateException("Minimo 1 topping");
             return new Pizza(this);
@@ -78,7 +78,7 @@ class Pizza implements PizzaOrder {
 // --- Decorator ---
 abstract class PizzaDecorator implements PizzaOrder {
     protected final PizzaOrder wrapped;
-    // COMPLETADO: Asignar el componente envuelto
+    // TODO: Asignar el componente envuelto
     PizzaDecorator(PizzaOrder wrapped) { this.wrapped = wrapped; }
 }
 
@@ -92,7 +92,7 @@ class ExtraCheeseDecorator extends PizzaDecorator {
 
     @Override
     public double getPrice() {
-        // COMPLETADO: precio original + 2.50
+        // TODO: precio original + 2.50
         return wrapped.getPrice() + 2.50;
     }
 }
@@ -107,7 +107,7 @@ class GiftBoxDecorator extends PizzaDecorator {
 
     @Override
     public double getPrice() {
-        // COMPLETADO: precio original + 3.00
+        // TODO: precio original + 3.00
         return wrapped.getPrice() + 3.00;
     }
 }
@@ -129,7 +129,7 @@ public class PizzaShop {
             .addTopping("Aceitunas")
             .build();
             
-        // El código del main ya estaba bien estructurado para decorar
+        // TODO: decorar con ExtraCheese y GiftBox
         PizzaOrder pedido2 = new GiftBoxDecorator(new ExtraCheeseDecorator(pizza2));
         System.out.println(pedido2.getDescription());
         System.out.printf("Precio: $%.2f%n", pedido2.getPrice());

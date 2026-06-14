@@ -17,7 +17,7 @@ class ProductPipeline {
     private Function<Product, String> transform = Product::toDisplayString;
 
     public ProductPipeline where(Predicate<Product> predicate) {
-        // CORREGIDO: Se encadena correctamente usando .and()
+        // TODO: encadenar con .and()
         this.filter = this.filter.and(predicate);
         return this;
     }
@@ -28,7 +28,7 @@ class ProductPipeline {
     }
 
     public void forEach(List<Product> products, Consumer<String> action) {
-        // COMPLETADO: Filtrar con filter.test(), transformar con transform.apply() y ejecutar accion
+        // TODO: filtrar productos, aplicar transformacion, ejecutar accion
         for (Product p : products) {
             if (filter.test(p)) {
                 action.accept(transform.apply(p));
@@ -37,7 +37,7 @@ class ProductPipeline {
     }
 
     public long count(List<Product> products) {
-        // COMPLETADO: Contar usando filter.test()
+        // TODO: contar productos que pasan el filtro
         long total = 0;
         for (Product p : products) {
             if (filter.test(p)) total++;
@@ -48,7 +48,7 @@ class ProductPipeline {
 
 public class ProductCatalog {
     public static void main(String[] args) {
-        // COMPLETADO: El Supplier ya estaba bien definido para generar la lista
+        // TODO: Supplier para crear datos de prueba
         Supplier<List<Product>> catalogSupplier = () -> List.of(
             new Product("Laptop", 999.99, "Electronica", true),
             new Product("Mouse", 29.99, "Electronica", true),
@@ -61,13 +61,13 @@ public class ProductCatalog {
         List<Product> catalogo = catalogSupplier.get();
 
         System.out.println("=== Catalogo Completo ===");
-        // COMPLETADO: Usando method reference System.out::println
+        // TODO: usar method reference System.out::println
         catalogo.stream()
             .map(Product::toDisplayString)
             .forEach(System.out::println);
 
         System.out.println("\n=== Pipeline: Electronica en stock, precio > $50 ===");
-        // COMPLETADO: Pasando System.out::println como Consumer<String>
+        // TODO: Pasando System.out::println como Consumer<String>
         new ProductPipeline()
             .where(Product::isAvailable)          
             .where(p -> p.category().equals("Electronica"))
@@ -78,9 +78,7 @@ public class ProductCatalog {
         ProductPipeline pipeline = new ProductPipeline()
             .where(Product::isAvailable)
             .where(p -> p.price() < 100)
-            .transform(p -> "  * " + p.name().toUpperCase() + " - $" + p.price());
-        
-        // COMPLETADO: Pasando System.out::println como Consumer<String>
+            .transform(p -> "  * " + p.name().toUpperCase() + " - $" + p.price());        
         pipeline.forEach(catalogo, System.out::println);          
 
         System.out.println("\nTotal disponibles: "
